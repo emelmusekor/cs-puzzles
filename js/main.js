@@ -1,4 +1,5 @@
 import { loadCards } from './list.js';
+import { reopen } from './get.js';
 import { home, leaveHome } from './home.js';
 import { openPuzzle, leave } from './play.js';
 
@@ -16,6 +17,6 @@ function route() {
   const [id, lv] = location.hash.replace(/^#\/?/, '').split('/');
   leave(); leaveHome();
   if (!id) home(app);
-  else openPuzzle(app, id, lv ? Number(lv) - 1 : NaN).catch(e => { console.error(e); location.hash = '#/'; });
+  else openPuzzle(app, id, lv ? Number(lv) - 1 : NaN).catch(e => { console.error(e); if (!reopen()) location.hash = '#/'; });
 }
-loadCards().then(() => { route(); addEventListener('hashchange', route); });
+loadCards().then(() => { try { sessionStorage.removeItem('csp.r0'); } catch {} route(); addEventListener('hashchange', route); });

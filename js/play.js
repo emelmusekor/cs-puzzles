@@ -1,4 +1,5 @@
 // 퍼즐 가게 안: 간판, 목표 한 줄, 무대, 단추, 결과, 유리창 글씨.
+import { get } from './get.js';
 import { h, s, C, db, save, sfx, makeLife, makeDnd, press, obj, txt } from './core.js';
 import { cards, next } from './list.js';
 import { star, icon } from './art.js';
@@ -12,9 +13,9 @@ export async function openPuzzle(app, id, lv) {
   document.title = `${card.title} | 컴퓨터과학 퍼즐`;
   // 간판과 벽을 먼저 보여 주고 퍼즐을 받는다. 받는 사이 나갔으면 그만둔다.
   const V = (view = build(app, card));
-  let mod; try { mod = (await import(`../puzzles/${id}.js`)).default; } catch (e) { if (view === V) throw e; return; }
+  let mod; try { mod = await get(`../puzzles/${id}.js`); } catch (e) { if (view === V) throw e; return; }
   if (view !== V) return;
-  V.mod = mod;
+  V.mod = mod; try { sessionStorage.removeItem('csp.re'); } catch {}
   const done = db.stars[id] || [], first = mod.levels.findIndex((_, i) => !done[i]);
   start(V, Number.isInteger(lv) && mod.levels[lv] ? lv : first < 0 ? 0 : first);
 }

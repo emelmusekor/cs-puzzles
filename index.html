@@ -17,6 +17,6 @@
 <body>
 <main id="app"></main>
 <noscript>자바스크립트를 켜면 퍼즐이 열립니다.</noscript>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js" onerror="try{if(!sessionStorage['csp.r0']){sessionStorage['csp.r0']=1;setTimeout(function(){location.reload()},900)}}catch(e){}"></script>
 </body>
 </html>
