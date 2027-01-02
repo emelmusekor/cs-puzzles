@@ -3,7 +3,7 @@ import { note } from './bill.art.js';
 
 export default {
   id: 'bill', title: '지폐 감별', count: 5, nameAt: 1,
-  sign: { bg: 'grn', fg: 'yel', font: 'sign' },
+  sign: { bg: 'grn', fg: 'white', font: 'sign' },
   room: { wall: '#11806A', floor: '#0A5A4B', ink: '#fff' },
   concept: { name: '비트', line: '까만 칸인지 하얀 칸인지처럼, 둘 중 하나만 알려 주는 가장 작은 정보입니다. 한 칸 더 볼 때마다 구별할 수 있는 수가 두 배가 됩니다.', use: 'QR 코드도 까만 칸과 하얀 칸만으로 인터넷 주소를 담습니다.' },
   window(svg) {
